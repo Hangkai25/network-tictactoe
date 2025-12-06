@@ -1,0 +1,9 @@
+{
+  "name": "network-tictactoe-server",
+  "version": "1.0.0",
+  "main": "server.js",
+  "type": "commonjs",
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
