@@ -1,11 +1,13 @@
 let socket = null;
 const listeners = new Set();
 
+const WS_URL = import.meta.env.VITE_WS_URL || "ws://localhost:8080";
+
 function setupSocket() {
-  socket = new WebSocket("ws://localhost:8080");
+  socket = new WebSocket(WS_URL);
 
   socket.onopen = () => {
-    console.log("WS connected");
+    console.log("WS connected:", WS_URL);
   };
 
   socket.onmessage = (event) => {
@@ -24,17 +26,21 @@ function setupSocket() {
 }
 
 export function initWebSocket() {
-  if (socket && (socket.readyState === WebSocket.OPEN || socket.readyState === WebSocket.CONNECTING)) {
+  if (
+    socket &&
+    (socket.readyState === WebSocket.OPEN ||
+      socket.readyState === WebSocket.CONNECTING)
+  ) {
     return;
   }
   setupSocket();
 }
 
 export function sendWS(data) {
-  if (!socket) {
-    initWebSocket();
-  }
+  if (!socket) initWebSocket();
+
   const json = JSON.stringify(data);
+
   if (socket.readyState === WebSocket.OPEN) {
     socket.send(json);
   } else {
@@ -48,7 +54,5 @@ export function sendWS(data) {
 
 export function subscribeWS(handler) {
   listeners.add(handler);
-  return () => {
-    listeners.delete(handler);
-  };
+  return () => listeners.delete(handler);
 }

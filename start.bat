@@ -1,12 +1,13 @@
 @echo off
-title Network TicTacToe Launcher
+title Network TicTacToe - Dev Launcher
 color 0A
 
-echo ==============================================
-echo       Network TicTacToe - Auto Launcher
-echo ==============================================
+echo ===========================================
+echo     Network TicTacToe - Local Launcher
+echo ===========================================
 echo.
 
+echo Checking Node.js installation...
 where node >nul 2>nul
 if %ERRORLEVEL% neq 0 (
     echo [ERROR] Node.js not found. Please install Node.js first.
@@ -35,14 +36,19 @@ if not exist client\node_modules (
 )
 
 echo.
-echo ==============================================
-echo Starting Backend and Frontend...
-echo ==============================================
-
+echo ===========================================
+echo Starting backend (Node.js WebSocket server)
+echo ===========================================
 start "Backend" cmd /k "cd server && node server.js"
+
+echo.
+echo ===========================================
+echo Starting frontend (Vite + React)
+echo ===========================================
 start "Frontend" cmd /k "cd client && npm run dev"
 
 echo.
-echo All services started successfully!
+echo Local environment started!
+echo Open http://localhost:5173 to begin.
 echo.
 pause
